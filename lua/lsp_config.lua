@@ -124,6 +124,17 @@ local servers = {
   ts_ls = {},
   ruby_lsp = {},
 
+  -- CSS/SCSS/LESS language server. Formatting is handled by prettier, see
+  -- conform's `formatters_by_ft`.
+  cssls = {
+    on_init = function(client) client.server_capabilities.documentFormattingProvider = false end,
+    settings = {
+      css = { validate = true, lint = { unknownAtRules = 'ignore' } },
+      scss = { validate = true, lint = { unknownAtRules = 'ignore' } },
+      less = { validate = true, lint = { unknownAtRules = 'ignore' } },
+    },
+  },
+
   -- Typst language server. Provides completion, hover, diagnostics, and
   -- formatting (via the bundled `typstyle` formatter).
   tinymist = {
