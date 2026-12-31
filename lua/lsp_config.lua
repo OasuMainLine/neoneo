@@ -108,7 +108,7 @@ vim.pack.add { gh 'neovim/nvim-lspconfig' }
 ---@type table<string, vim.lsp.Config>
 local servers = {
   clangd = {},
-  pyright = {},
+  basedpyright = {},
   rust_analyzer = {
     settings = {
       ['rust-analyzer'] = {

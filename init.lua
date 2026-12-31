@@ -88,35 +88,6 @@ do
     group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
     callback = function() vim.hl.on_yank() end,
   })
-
-  custom_group = vim.api.nvim_create_augroup('custom_autocmds', {})
-
-  vim.api.nvim_create_autocmd('InsertLeave', {
-    desc = 'Silently save when exiting insert mode',
-    pattern = '*',
-    group = custom_group,
-    callback = function()
-      local buftype = vim.bo.buftype
-      if vim.bo.modified and vim.bo.modifiable and not vim.bo.readonly and buftype == '' then vim.cmd 'silent write' end
-    end,
-  })
-
-  vim.api.nvim_create_autocmd('InsertLeave', {
-    desc = 'Runs rust check after leaving insert mode',
-    pattern = '*.rs',
-    group = custom_group,
-    callback = function()
-      local clients = vim.lsp.get_clients {
-        bufnr = 0,
-        name = 'rust_analyzer',
-      }
-
-      for _, client in ipairs(clients) do
-        local params = vim.lsp.util.make_text_document_params()
-        client.notify('rust-analyzer/runFlycheck', params)
-      end
-    end,
-  })
 end
 
 -- ============================================================
@@ -190,7 +161,7 @@ end
 ---@param repo string
 ---@return string
 function gh(repo) return 'https://github.com/' .. repo end
-function codeberg(repo) return 'https://codeberg.com/' .. repo end
+function codeberg(repo) return 'https://codeberg.org/' .. repo end
 
 -- ============================================================
 -- SECTION 3: UI / CORE UX PLUGINS
@@ -654,59 +625,16 @@ do
   --  See `:help nvim-treesitter-intro`
 
   -- NOTE: You can also specify a branch or a specific commit
+  -- NOTE: `main` is pinned because nvim-treesitter's tags (v0.10.0) lag behind Neovim 0.13
   vim.pack.add { { src = gh 'nvim-treesitter/nvim-treesitter', version = 'main' } }
 
-  -- Ensure basic parsers are installed
+  -- Ensure basic parsers are installed. Neovim automatically enables treesitter
+  -- highlighting, indentation and folding once a parser and its queries are present.
   local parsers = { 'bash', 'c', 'css', 'diff', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'scss', 'typst', 'vim', 'vimdoc' }
   require('nvim-treesitter').install(parsers)
-
-  ---@param buf integer
-  ---@param language string
-  local function treesitter_try_attach(buf, language)
-    -- Check if a parser exists and load it
-    if not vim.treesitter.language.add(language) then return end
-    -- Enable syntax highlighting and other treesitter features
-    vim.treesitter.start(buf, language)
-
-    -- Enable treesitter based folds
-    -- For more info on folds see `:help folds`
-    -- vim.wo.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
-    -- vim.wo.foldmethod = 'expr'
-
-    -- Check if treesitter indentation is available for this language, and if so enable it
-    -- in case there is no indent query, the indentexpr will fallback to the vim's built in one
-    local has_indent_query = vim.treesitter.query.get(language, 'indents') ~= nil
-
-    -- Enable treesitter based indentation
-    if has_indent_query then vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()" end
-  end
-
-  local available_parsers = require('nvim-treesitter').get_available()
-  vim.api.nvim_create_autocmd('FileType', {
-    callback = function(args)
-      local buf, filetype = args.buf, args.match
-
-      local language = vim.treesitter.language.get_lang(filetype)
-      if not language then return end
-
-      local installed_parsers = require('nvim-treesitter').get_installed 'parsers'
-
-      if vim.tbl_contains(installed_parsers, language) then
-        -- Enable the parser if it is already installed
-        treesitter_try_attach(buf, language)
-      elseif vim.tbl_contains(available_parsers, language) then
-        -- If a parser is available in `nvim-treesitter`, auto-install it and enable it after the installation is done
-        require('nvim-treesitter').install(language):await(function() treesitter_try_attach(buf, language) end)
-      else
-        -- Try to enable treesitter features in case the parser exists but is not available from `nvim-treesitter`
-        treesitter_try_attach(buf, language)
-      end
-    end,
-  })
 end
 
 do
-  -- require 'kickstart.plugins.debug'
   require 'kickstart.plugins.lint'
   require 'kickstart.plugins.autopairs'
   require 'kickstart.plugins.gitsigns' -- adds gitsigns recommended keymaps

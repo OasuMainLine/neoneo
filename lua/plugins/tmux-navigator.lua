@@ -4,4 +4,4 @@ vim.pack.add {
   },
 }
 
-vim.cmd.source '~/.local/share/nvim/site/pack/core/opt/vim-tmux-navigator/plugin/tmux_navigator.vim'
+vim.cmd.packadd 'vim-tmux-navigator'

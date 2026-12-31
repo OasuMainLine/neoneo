@@ -1,4 +1,6 @@
-require('mini.files').setup {
+local MiniFiles = require 'mini.files'
+
+MiniFiles.setup {
   mappings = {
     go_in_plus = '<CR>',
   },
@@ -26,7 +28,7 @@ vim.api.nvim_create_autocmd('User', {
     local b = args.data.buf_id
 
     vim.keymap.set('n', 'gYa', function()
-      local entry = require('mini.files').get_fs_entry()
+      local entry = MiniFiles.get_fs_entry()
       if entry then
         vim.fn.setreg('+', entry.path)
         print('Copied path: ' .. entry.path)
@@ -34,7 +36,7 @@ vim.api.nvim_create_autocmd('User', {
     end, { buffer = b, desc = 'Copy absolute path' })
 
     vim.keymap.set('n', 'gYr', function()
-      local entry = require('mini.files').get_fs_entry()
+      local entry = MiniFiles.get_fs_entry()
       if entry then
         local rel_path = vim.fn.fnamemodify(entry.path, ':.')
         vim.fn.setreg('+', rel_path)
