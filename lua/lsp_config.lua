@@ -200,6 +200,10 @@ if config.use_mason then
     'stylua',
   })
 
+  -- NOTE: `ensure_installed` contains lspconfig server names (e.g. `ts_ls`,
+  -- `cssls`), not Mason package names. mason-tool-installer resolves them to
+  -- the correct Mason packages via the `mason-lspconfig` integration, which is
+  -- why `mason-lspconfig` must be installed even though its `setup()` is unused.
   require('mason-tool-installer').setup { ensure_installed = ensure_installed }
 end
 
