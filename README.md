@@ -41,7 +41,7 @@ External Requirements:
 > See [Install Recipes](#Install-Recipes) for additional Windows and Linux specific notes
 > and quick install snippets
 
-### Install Kickstart
+### Install
 
 > [!NOTE]
 > [Backup](#FAQ) your previous configuration (if any exists)
@@ -62,22 +62,22 @@ fork to your machine using one of the commands below, depending on your OS.
 
 > [!NOTE]
 > Your fork's URL will be something like this:
-> `https://github.com/<your_github_username>/kickstart.nvim.git`
+> `https://github.com/<your_github_username>/neoneo.git`
 
 You likely want to remove `nvim-pack-lock.json` from your fork's `.gitignore`
 file too - it's ignored in the kickstart repo to make maintenance easier, but
 it's recommended to track it in version control (see `:help vim.pack-lockfile`).
 
-#### Clone kickstart.nvim
+#### Clone neoneo.nvim
 
 > [!NOTE]
-> If following the recommended step above (i.e., forking the repo), replace
-> `nvim-lua` with `<your_github_username>` in the commands below
+> If you forked the repo, replace `OasuMainLine` with your GitHub username in
+> the commands below
 
 <details><summary> Linux and Mac </summary>
 
 ```sh
-git clone https://github.com/nvim-lua/kickstart.nvim.git "${XDG_CONFIG_HOME:-$HOME/.config}"/nvim
+git clone https://github.com/OasuMainLine/neoneo.git "${XDG_CONFIG_HOME:-$HOME/.config}"/nvim
 ```
 
 </details>
@@ -87,13 +87,13 @@ git clone https://github.com/nvim-lua/kickstart.nvim.git "${XDG_CONFIG_HOME:-$HO
 If you're using `cmd.exe`:
 
 ```
-git clone https://github.com/nvim-lua/kickstart.nvim.git "%localappdata%\nvim"
+git clone https://github.com/OasuMainLine/neoneo.git "%localappdata%\nvim"
 ```
 
 If you're using `powershell.exe`
 
 ```
-git clone https://github.com/nvim-lua/kickstart.nvim.git "${env:LOCALAPPDATA}\nvim"
+git clone https://github.com/OasuMainLine/neoneo.git "${env:LOCALAPPDATA}\nvim"
 ```
 
 </details>
@@ -145,16 +145,11 @@ examples of adding popularly requested plugins.
 * What if I want to "uninstall" this configuration:
   * Remove your config directory and local data directory (for example,
     `~/.config/nvim` and `~/.local/share/nvim`).
-* Why is the kickstart `init.lua` a single file? Wouldn't it make sense to split it into multiple files?
-  * The main purpose of kickstart is to serve as a teaching tool and a reference
-    configuration that someone can easily use to `git clone` as a basis for their own.
-    As you progress in learning Neovim and Lua, you might consider splitting `init.lua`
-    into smaller parts. A fork of kickstart that does this while maintaining the
-    same functionality is available here:
-    * [kickstart-modular.nvim](https://github.com/dam9000/kickstart-modular.nvim)
-  * Discussions on this topic can be found here:
-    * [Restructure the configuration](https://github.com/nvim-lua/kickstart.nvim/issues/218)
-    * [Reorganize init.lua into a multi-file setup](https://github.com/nvim-lua/kickstart.nvim/pull/473)
+* How is this configuration organized?
+  * Unlike the original kickstart.nvim (which keeps everything in a single `init.lua`
+    as a teaching aid), this configuration is already split into modules under `lua/`:
+    `lua/plugins/` for extra plugins, `lua/kickstart/` for shared plugin configs, and
+    `lua/lsp_config.lua` for the LSP setup.
 
 ### Install Recipes
 
